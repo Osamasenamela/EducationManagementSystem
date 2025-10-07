@@ -1,0 +1,52 @@
+@model EducationManagementSystem.Models.Teacher
+
+@{
+    ViewData["Title"] = "Teacher Details";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>Teacher Details</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Employee ID:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.EmployeeId)</dd>
+                    
+                    <dt class="col-sm-3">Name:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+                    
+                    <dt class="col-sm-3">Email:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+                    
+                    <dt class="col-sm-3">Phone:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.PhoneNumber)</dd>
+                    
+                    <dt class="col-sm-3">Date of Birth:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DateOfBirth)</dd>
+                    
+                    <dt class="col-sm-3">Address:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+                    
+                    <dt class="col-sm-3">Qualification:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Qualification)</dd>
+                    
+                    <dt class="col-sm-3">Hire Date:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.HireDate)</dd>
+                    
+                    <dt class="col-sm-3">Salary:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Salary)</dd>
+                    
+                    <dt class="col-sm-3">Notes:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Notes)</dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

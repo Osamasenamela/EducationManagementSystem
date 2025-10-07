@@ -1,0 +1,206 @@
+﻿@model EducationManagementSystem.Controllers.DashboardViewModel
+@{
+    ViewData["Title"] = "Education Management System";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center">🎓 Education Management System</h1>
+        <p class="text-center text-muted">Comprehensive school administration and tutoring management platform</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.TotalStudents</h4>
+                        <p class="mb-0">Students</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-user-graduate fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.TotalTeachers</h4>
+                        <p class="mb-0">Teachers</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.TotalClasses</h4>
+                        <p class="mb-0">Classes</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-school fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@Model.TotalSubjects</h4>
+                        <p class="mb-0">Subjects</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-book fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Students</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentStudents.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Student ID</th>
+                                    <th>Class</th>
+                                    <th>Enrollment Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var student in Model.RecentStudents)
+                                {
+                                    <tr>
+                                        <td>@student.FullName</td>
+                                        <td>@student.StudentId</td>
+                                        <td>@student.Class?.FullName</td>
+                                        <td>@student.EnrollmentDate.ToString("MM/dd/yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No students found.</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Students" asp-action="Create" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Student
+                    </a>
+                    <a asp-controller="Teachers" asp-action="Create" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add Teacher
+                    </a>
+                    <a asp-controller="Classes" asp-action="Create" class="btn btn-info">
+                        <i class="fas fa-plus"></i> Add Class
+                    </a>
+                    <a asp-controller="Attendance" asp-action="Mark" class="btn btn-warning">
+                        <i class="fas fa-check"></i> Mark Attendance
+                    </a>
+                    <a asp-controller="Reports" asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-chart-bar"></i> View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>System Features</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>📚 Student Management</h6>
+                        <ul class="list-unstyled">
+                            <li>• Student registration and profiles</li>
+                            <li>• Class assignments</li>
+                            <li>• Parent information</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>👨‍🏫 Teacher Management</h6>
+                        <ul class="list-unstyled">
+                            <li>• Teacher profiles and qualifications</li>
+                            <li>• Subject assignments</li>
+                            <li>• Class management</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>📊 Academic Tracking</h6>
+                        <ul class="list-unstyled">
+                            <li>• Grade management</li>
+                            <li>• Attendance tracking</li>
+                            <li>• Performance reports</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <h6>📱 Offline Support</h6>
+                        <ul class="list-unstyled">
+                            <li>• Work without internet</li>
+                            <li>• Data synchronization</li>
+                            <li>• Local storage</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>📲 SMS Notifications</h6>
+                        <ul class="list-unstyled">
+                            <li>• Attendance alerts</li>
+                            <li>• Grade notifications</li>
+                            <li>• Rural area support</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>👨‍👩‍👧‍👦 Parent Dashboard</h6>
+                        <ul class="list-unstyled">
+                            <li>• Student progress tracking</li>
+                            <li>• Attendance monitoring</li>
+                            <li>• Grade reports</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

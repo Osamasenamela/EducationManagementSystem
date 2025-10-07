@@ -1,0 +1,91 @@
+@model IEnumerable<EducationManagementSystem.Models.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Attendance Records</h2>
+    <a asp-action="Mark" class="btn btn-primary">
+        <i class="fas fa-check"></i> Mark Attendance
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Filter Attendance</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Date</label>
+                                <input type="date" name="date" class="form-control" value="@ViewData["SelectedDate"]" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="classId" class="form-label">Class</label>
+                                <select name="classId" class="form-select" asp-items="ViewBag.ClassId">
+                                    <option value="">-- All Classes --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">&nbsp;</label>
+                                <div>
+                                    <button type="submit" class="btn btn-primary">Filter</button>
+                                    <a asp-action="Index" class="btn btn-secondary">Clear</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student</th>
+                        <th>Class</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Marked By</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Student.FullName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Class.FullName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Date)</td>
+                            <td>
+                                <span class="badge bg-@(item.Status == EducationManagementSystem.Models.AttendanceStatus.Present ? "success" : item.Status == EducationManagementSystem.Models.AttendanceStatus.Late ? "warning" : "danger")">
+                                    @Html.DisplayFor(modelItem => item.Status)
+                                </span>
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.Reason)</td>
+                            <td>@Html.DisplayFor(modelItem => item.MarkedByTeacher.FullName)</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

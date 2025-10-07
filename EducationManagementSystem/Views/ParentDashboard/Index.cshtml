@@ -1,0 +1,181 @@
+@model EducationManagementSystem.Controllers.ParentDashboardViewModel
+
+@{
+    ViewData["Title"] = "Parent Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h5>My Children</h5>
+            </div>
+            <div class="card-body">
+                @foreach (var student in Model.Students)
+                {
+                    <div class="mb-2">
+                        <a asp-action="Index" asp-route-studentId="@student.Id" 
+                           class="btn @(student.Id == Model.SelectedStudent?.Id ? "btn-primary" : "btn-outline-primary") btn-sm w-100">
+                            @student.FullName
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        @if (Model.SelectedStudent != null)
+        {
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Attendance Rate</h5>
+                            <h2>@Model.AttendanceStats.AttendancePercentage.ToString("F1")%</h2>
+                            <small>@Model.AttendanceStats.PresentDays out of @Model.AttendanceStats.TotalDays days</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">Recent Performance</h5>
+                            <h2>@(Model.RecentGrades.Any() ? Model.RecentGrades.First().LetterGrade : "N/A")</h2>
+                            <small>Latest Grade</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Recent Grades</h5>
+                        </div>
+                        <div class="card-body">
+                            @if (Model.RecentGrades.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Subject</th>
+                                                <th>Grade</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var grade in Model.RecentGrades.Take(5))
+                                            {
+                                                <tr>
+                                                    <td>@grade.Subject?.Name</td>
+                                                    <td>
+                                                        <span class="badge bg-@(grade.Marks >= 80 ? "success" : grade.Marks >= 60 ? "warning" : "danger")">
+                                                            @grade.Marks (@grade.LetterGrade)
+                                                        </span>
+                                                    </td>
+                                                    <td>@grade.ExamDate.ToString("MM/dd")</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No grades available</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Recent Attendance</h5>
+                        </div>
+                        <div class="card-body">
+                            @if (Model.RecentAttendances.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var attendance in Model.RecentAttendances.Take(5))
+                                            {
+                                                <tr>
+                                                    <td>@attendance.Date.ToString("MM/dd")</td>
+                                                    <td>
+                                                        <span class="badge bg-@(attendance.Status == AttendanceStatus.Present ? "success" : attendance.Status == AttendanceStatus.Late ? "warning" : "danger")">
+                                                            @attendance.Status
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No attendance records available</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Attendance Statistics</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-3">
+                                    <div class="border rounded p-3">
+                                        <h4 class="text-success">@Model.AttendanceStats.PresentDays</h4>
+                                        <small>Present</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="border rounded p-3">
+                                        <h4 class="text-danger">@Model.AttendanceStats.AbsentDays</h4>
+                                        <small>Absent</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="border rounded p-3">
+                                        <h4 class="text-warning">@Model.AttendanceStats.LateDays</h4>
+                                        <small>Late</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="border rounded p-3">
+                                        <h4 class="text-info">@Model.AttendanceStats.ExcusedDays</h4>
+                                        <small>Excused</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <h4>Welcome to Parent Dashboard</h4>
+                <p>Please select a student to view their academic progress and attendance.</p>
+            </div>
+        }
+    </div>
+</div>
